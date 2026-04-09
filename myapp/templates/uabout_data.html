@@ -1,0 +1,31 @@
+{% extends "user.html" %}
+
+{% block content %}
+<form action="{% url 'data_update' res.user_id %}" method="POST" class="p-4 shadow rounded bg-light">
+
+    {% csrf_token %}
+    <h3 class="mb-3">User Details</h3>
+    <p>ID = {{ res.user_id }}</p>
+    <div class="mb-3">
+        Username:<input type="text" name="username" class="form-control" value="{{ res.username }}" required>
+    </div>
+    <div class="mb-3">
+        Password:<input type="text" name="password" class="form-control" value="{{ res.password }}" required>
+    </div>
+    <div class="mb-3">
+        Customer Name:<input type="text" name="customername" class="form-control" value="{{ res.customername }}"
+            required>
+    </div>
+    <div class="mb-3">
+        Mobile:<input type="text" name="mobile" class="form-control" value="{{ res.mobile }}" required>
+    </div>
+    <div class="mb-3">
+        Pincode:<input type="text" name="pincode" class="form-control" value="{{ res.pincode }}" required>
+    </div>
+    <div class="mb-3">
+        Address:<textarea name="address" class="form-control" rows="3">{{ res.address }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Update</button>
+</form>
+
+{% endblock %}

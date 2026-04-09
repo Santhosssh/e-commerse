@@ -1,0 +1,61 @@
+{% extends "admin.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+
+    <h2 class="text-center text-primary mb-4">Product Details</h2>
+
+    <div class="table-responsive shadow rounded">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>ID</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                    <th>Photo</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                <tr>
+                    <td>{{ res.id }}</td>
+                    <td>{{ res.productname }}</td>
+                    <td>₹{{ res.price }}</td>
+                    <td>{{ res.description }}</td>
+                    <td>
+                        <img src="{{ res.photo.url }}" alt="Product Image" class="img-thumbnail" style="width:100px; border-radius:10px;">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<style>
+    .table th, .table td {
+        vertical-align: middle !important;
+    }
+
+    .table img {
+        transition: transform 0.2s;
+    }
+
+    .table img:hover {
+        transform: scale(1.1);
+    }
+
+    .container {
+        padding: 180px;
+    }
+
+    @media (max-width: 768px) {
+        .table img {
+            width: 70px;
+        }
+    }
+</style>
+
+{% endblock %}

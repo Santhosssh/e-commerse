@@ -1,0 +1,24 @@
+{% extends "admin.html" %}
+{% block content %}
+
+<h2 class="text-primary mb-4">Admin Settings</h2>
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-secondary text-white">
+        <strong>System Preferences</strong>
+    </div>
+    <div class="card-body">
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" checked>
+            <label class="form-check-label">Enable Notifications</label>
+        </div>
+
+        <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox">
+            <label class="form-check-label">Dark Mode (Coming Soon)</label>
+        </div>
+
+        <button class="btn btn-secondary">Save Settings</button>
+    </div>
+</div>
+
+{% endblock %}

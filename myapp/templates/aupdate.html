@@ -1,0 +1,105 @@
+{% extends "admin.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4 hover-card" style="border-radius: 20px; background-color: #f8f9fa;">
+        <h2 class="text-center text-gradient mb-4">Update Product</h2>
+
+        <form action="{% url 'aupdate_data' res.id %}" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">ID:</label>
+                <input type="text" class="form-control" value="{{ res.id }}" disabled>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Product Name:</label>
+                <input type="text" name="name" class="form-control" value="{{ res.productname }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Price:</label>
+                <input type="text" name="price" class="form-control" value="{{ res.price }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Description:</label>
+                <input type="text" name="description" class="form-control" rows="3" value="{{ res.description }}"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Photo:</label>
+                <input type="file" name="photo" class="form-control">
+                {% if res.photo %}
+                <img src="{{ res.photo.url }}" width="150" class="mt-2 img-thumbnail rounded shadow-sm"
+                    alt="Current Photo">
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-gradient w-100 shadow-sm fw-bold fs-5">
+                Update Product
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<style>
+    body {
+        background: #e9ecef;
+    }
+
+    .text-gradient {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        -webkit-text-fill-color: transparent;
+    }
+
+    .hover-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .card input,
+    .card textarea {
+        transition: all 0.3s ease;
+        border-radius: 10px;
+        border: 1px solid #ced4da;
+    }
+
+    .card input:focus,
+    .card textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 10px rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        border: none;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-gradient:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+        .card {
+            padding: 20px;
+        }
+
+        .card img {
+            width: 120px;
+        }
+    }
+</style>
+
+{% endblock %}

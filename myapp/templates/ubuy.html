@@ -1,0 +1,108 @@
+{% extends "user.html" %}
+
+{% block content %}
+
+<style>
+    .order-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+        /* Gradient background instead of image */
+        background: linear-gradient(135deg, #6EE7B7, #3B82F6);
+        padding: 20px;
+    }
+
+    .order-card {
+        width: 26rem;
+        padding: 20px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        animation: fadeIn 0.7s ease;
+    }
+
+    .modal-header {
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .order-card input {
+        margin-bottom: 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.6);
+    }
+
+    .order-card button {
+        border-radius: 10px;
+        font-weight: bold;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+</style>
+
+<div class="order-container">
+    <div class="card order-card">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">🛒 Confirm Your Order</h5>
+            </div>
+
+            <div class="modal-body">
+                <form method="POST" action="{% url 'savee' res.id %}" enctype="multipart/form-data">
+
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ i.id }}">
+
+
+                    <label class="fw-bold">Product Name:</label>
+                    <input type="text" name="productname" class="form-control" value="{{ res.productname }}" readonly>
+
+                    <label class="fw-bold">Quantity:</label>
+                    <input type="number" name="quantity" class="form-control" required>
+
+                    <label class="fw-bold">name:</label>
+                    <input type="text" name="name" class="form-control" required>
+
+                    <label class="fw-bold">Mobile:</label>
+                    <input type="text" name="mobile" class="form-control" required>
+
+                    <label class="fw-bold">Address:</label>
+                    <input type="text" name="address" class="form-control" required>
+
+                    <label class="fw-bold">Pincode:</label>
+                    <input type="text" name="pincode" class="form-control" required>
+
+                    <label class="fw-bold">Landmark (optional):</label>
+                    <input type="file" name="landmark" class="form-control">
+
+                    <br>
+
+                    <button type="submit" class="btn btn-success w-100 py-2">
+                        ✔ Confirm Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

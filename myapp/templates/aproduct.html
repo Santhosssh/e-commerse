@@ -1,0 +1,114 @@
+{% extends "admin.html" %}
+{% block content %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-primary">Add Product</h1>
+        <span class="badge bg-success p-2">Total Products: {{ res|length }}</span>
+    </div>
+
+    <div class="card shadow-lg p-4 mb-5" style="border-radius: 20px; background-color:#f8f9fa;">
+        <h4 class="text-secondary mb-3">Upload New Product</h4>
+        <form action="addproduct" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Product Name</label>
+                    <input type="text" name="productname" class="form-control" placeholder="Enter product name" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Price</label>
+                    <input type="text" name="price" class="form-control" placeholder="Enter price" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Description</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="Enter product description" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Product Image</label>
+                <input type="file" name="photo" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 shadow-sm" style="font-weight:bold; font-size:16px;">
+                Upload Product
+            </button>
+        </form>
+    </div>
+
+    <h2 class="text-secondary text-center mb-3">Current Products</h2>
+
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-primary text-center">
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Photo</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in res %}
+                <tr class="text-center align-middle">
+                    <td>{{ i.productname }}</td>
+                    <td>{{ i.description }}</td>
+                    <td>₹{{ i.price }}</td>
+                    <td><img src="{{ i.photo.url }}" class="img-thumbnail" width="80"></td>
+                    <td class="d-flex flex-column gap-1">
+                        <a href="{% url 'aselect' i.id %}" class="btn btn-sm btn-info w-100">Select</a>
+                        <a href="{% url 'aupdate' i.id %}" class="btn btn-sm btn-warning w-100">Update</a>
+                        <a href="{% url 'adelete' i.id %}" class="btn btn-sm btn-danger w-100">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No products available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<style>
+    
+    .card input, .card textarea {
+        transition: all 0.3s ease;
+    }
+
+    .card input:focus, .card textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 8px rgba(13, 110, 253, 0.3);
+    }
+
+    .table th, .table td {
+        vertical-align: middle !important;
+    }
+
+    .table img {
+        border-radius: 10px;
+    }
+
+    .btn:hover {
+        transform: scale(1.03);
+        transition: 0.2s;
+    }
+
+    @media (max-width: 768px) {
+        .card, .container {
+            padding: 15px;
+        }
+        .table img {
+            width: 60px;
+        }
+    }
+</style>
+
+{% endblock %}

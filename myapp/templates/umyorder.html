@@ -1,0 +1,73 @@
+{% extends "user.html" %}
+{% block content %}
+
+<style>
+    h2 {
+        font-weight: bold;
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .products-container {
+        max-width: 900px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        border: 1px solid #e0e0e0;
+        background: #ffffff;
+        padding: 20px;
+        transition: 0.3s ease-in-out;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-custom:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-custom strong {
+        color: #0d6efd;
+        font-weight: 600;
+    }
+
+    .card-custom p {
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #444;
+    }
+
+    .no-data {
+        text-align: center;
+        color: #777;
+        font-size: 18px;
+        margin-top: 20px;
+    }
+</style>
+
+<h2>My Orders</h2>
+
+
+<div class="products-container">
+    {% for r in res %}
+    <div class="card-custom">
+        <p><strong>Product:</strong> {{ r.productname }}</p>
+        <p><strong>Quantity:</strong> {{ r.quantity }}</p>
+        <p><strong>Mobile:</strong> {{ r.mobile }}</p>
+        <p><strong>Address:</strong> {{ r.address }}</p>
+        <p><strong>Pincode:</strong> {{ r.pincode }}</p>
+        <p><strong>Landmark:</strong> {{ r.landmark }}</p>
+        <p><strong>status:</strong> <h6>{{ r.status }}</h6></p>
+    </div>
+    {% endfor %}
+</div>
+<br>
+<br>
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "admin.html" %}
+{% block content %}
+
+<h2 class="mb-4 text-center text-primary">User Data</h2>
+
+<div class="row">
+    {% for r in res %}
+    <div class="col-md-6">
+        <div class="card mb-4 shadow-sm border-0 rounded-3">
+            <div class="card-header bg-info text-white">
+                <strong>Username: {{ r.username }}</strong>
+            </div>
+            <div class="card-body">
+                <p><strong>Password:</strong> {{ r.password }}</p>
+                <p><strong>Mobile:</strong> {{ r.mobile }}</p>
+                <p><strong>Address:</strong> {{ r.address }}</p>
+                <p><strong>Pincode:</strong> {{ r.pincode }}</p>
+                <p><strong>Customer Name:</strong> {{ r.customername }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    h2 {
+        font-family: 'Segoe UI', sans-serif;
+        font-weight: 600;
+    }
+
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body p {
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-header {
+        font-size: 1.05rem;
+        font-weight: 500;
+    }
+</style>
+
+{% endblock %}
